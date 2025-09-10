@@ -242,8 +242,7 @@ For questions, issues, or contributions, please:
 
 1. Check the [Issues](../../issues) page for existing problems
 2. Create a new issue with detailed information
-3. Join our community discussions
-4. Review the documentation and examples
+3. Review the documentation 
 
 ---
 
