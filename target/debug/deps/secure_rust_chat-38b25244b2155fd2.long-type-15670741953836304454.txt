@@ -1,1 +1,0 @@
-std::option::Option<Vec<(std::string::String, std::string::String)>>: IntoTxtProperties

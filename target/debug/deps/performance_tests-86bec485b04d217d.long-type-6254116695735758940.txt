@@ -1,1 +1,0 @@
-std::sync::MutexGuard<'_, secure_rust_chat::file_transfer::FileTransferManager>
