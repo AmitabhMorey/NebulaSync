@@ -1,0 +1,8 @@
+{
+  "name": "nebulasync",
+  "version": "1.0.0",
+  "description": "100% Pure Rust WebAssembly E2EE P2P Chat and File Sync",
+  "scripts": {
+    "build": "echo 'Static WASM build ready in web/dist'"
+  }
+}
