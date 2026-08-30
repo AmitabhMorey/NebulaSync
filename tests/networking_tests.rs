@@ -95,7 +95,7 @@ mod connection_tests {
         let invalid_data_cases = vec![
             vec![], // Empty data
             vec![1, 2, 3], // Too short
-            vec![0; 1000], // Invalid structure
+            vec![0xFF; 50], // Invalid structure (length exceeds buffer)
             b"not bincode data".to_vec(), // Invalid format
         ];
         
@@ -177,11 +177,8 @@ mod integration_connection_tests {
         let server_manager = TcpConnectionManager::new(server_addr).await.unwrap();
         
         // Get the actual bound address
-        let bound_addr = if let Some(listener) = &server_manager.listener {
-            listener.local_addr().unwrap()
-        } else {
-            panic!("Server should have a listener");
-        };
+        let bound_addr = server_manager.local_addr()
+            .expect("Server should have a listener");
         
         // Create client manager
         let client_manager = TcpConnectionManager::new_client();

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NebulaSync | Zero-Knowledge P2P Encrypted Chat & File Sync</title>
+    <meta name="description" content="100% Pure Rust WebAssembly P2P Chat and File Sync with X25519 and AES-256-GCM End-to-End Encryption over WebRTC.">
+    <meta name="theme-color" content="#090d16">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/index-f344b93f95acfe83.css" integrity="sha384-+oFUDdC+2lY3YlqeQWvMKn3GbLSNatd6FgqeihPzM0jy4gByb/9N6XvOsBlcr1oq"/>
+    <!-- WASM Entry -->
+    
+<script type="module">
+import init, * as bindings from '/nebulasync-web-ac02cbcb111dabdb.js';
+const wasm = await init({ module_or_path: '/nebulasync-web-ac02cbcb111dabdb_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/nebulasync-web-ac02cbcb111dabdb.js" crossorigin="anonymous" integrity="sha384-CgMWQm2Y0lb5lMEy12qzKaB/w0kABEdJhEv7qwMBocBgY7DrCCx69tWlbCX+8e7x"><link rel="preload" href="/nebulasync-web-ac02cbcb111dabdb_bg.wasm" crossorigin="anonymous" integrity="sha384-PFyWy1Dp6vMiIYuukHosW7fVK+Qgt/DBFjGOj5uiPFfLF67GEcsHvC8cCdZJ7eyY" as="fetch" type="application/wasm"></head>
+<body>
+    <div id="app-root"></div>
+</body>
+</html>

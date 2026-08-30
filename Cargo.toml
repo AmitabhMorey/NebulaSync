@@ -22,6 +22,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 mdns-sd = "0.7"
 toml = "0.8"
 base64 = "0.21"
+x25519-dalek = { version = "2.0", default-features = false, features = ["static_secrets"] }
 ratatui = { version = "0.24", optional = true }
 crossterm = { version = "0.27", optional = true }
 

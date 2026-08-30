@@ -373,7 +373,7 @@ mod message_tampering_tests {
                     }
                 },
                 "extend_data" => {
-                    tampered_data.push(0);
+                    tampered_data.insert(0, 0);
                 },
                 "flip_random_bit" => {
                     if !tampered_data.is_empty() {

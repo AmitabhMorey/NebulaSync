@@ -140,9 +140,8 @@ mod tests {
         // Encrypt with engine1
         let encrypted = engine1.encrypt_message(plaintext, &peer2_id).unwrap();
         
-        // Decrypt with engine2 (this won't work as expected due to different session keys)
-        // For this test, let's use the same engine
-        let decrypted = engine1.decrypt_message(&encrypted, &peer2_id).unwrap();
+        // Decrypt with engine2 using peer1_id
+        let decrypted = engine2.decrypt_message(&encrypted, &peer1_id).unwrap();
         
         assert_eq!(plaintext, decrypted.as_slice());
     }

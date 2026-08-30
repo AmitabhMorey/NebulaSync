@@ -65,6 +65,10 @@ impl TcpConnectionManager {
         }
     }
     
+    pub fn local_addr(&self) -> Option<SocketAddr> {
+        self.listener.as_ref().and_then(|l| l.local_addr().ok())
+    }
+    
     pub fn add_connection(&self, connection: Connection) {
         let peer_id = connection.peer_id.clone();
         let mut connections = self.connections.lock().unwrap();

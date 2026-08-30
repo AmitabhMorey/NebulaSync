@@ -291,8 +291,8 @@ mod file_transfer_performance_tests {
             file_paths.push(file_path);
         }
         
-        let (mut manager, _outbound_rx, _inbound_tx) = FileTransferManager::new(1024 * 1024, chunk_size);
-        let manager = Arc::new(Mutex::new(manager));
+        let (manager, _outbound_rx, _inbound_tx) = FileTransferManager::new(1024 * 1024, chunk_size);
+        let manager = Arc::new(tokio::sync::Mutex::new(manager));
         
         let start = Instant::now();
         let mut handles = Vec::new();
@@ -303,11 +303,8 @@ mod file_transfer_performance_tests {
             let file_path = file_path.clone();
             
             let handle = tokio::spawn(async move {
-                let result = {
-                    let mut manager = manager.lock().unwrap();
-                    manager.send_file(peer_id, &file_path).await
-                };
-                result
+                let mut manager = manager.lock().await;
+                manager.send_file(peer_id, &file_path).await
             });
             
             handles.push(handle);
@@ -611,28 +608,28 @@ mod stress_tests {
 
     #[tokio::test]
     async fn test_high_load_message_processing() {
-        let manager = TcpConnectionManager::new_client();
+        let manager = Arc::new(TcpConnectionManager::new_client());
         let num_messages = 10000;
         let batch_size = 100;
         
-        let message = EncryptedData {
+        let message = Arc::new(EncryptedData {
             nonce: [42; 12],
             ciphertext: vec![1u8; 512],
             tag: [128; 16],
-        };
+        });
         
         let start = Instant::now();
         
         // Process messages in batches to simulate real-world load
-        for batch in 0..(num_messages / batch_size) {
+        for _batch in 0..(num_messages / batch_size) {
             let mut batch_handles = Vec::new();
             
             for _ in 0..batch_size {
-                let manager_ref = &manager;
-                let message_ref = &message;
+                let manager_ref = Arc::clone(&manager);
+                let message_ref = Arc::clone(&message);
                 
                 let handle = tokio::spawn(async move {
-                    let serialized = manager_ref.serialize_message(message_ref).await?;
+                    let serialized = manager_ref.serialize_message(&message_ref).await?;
                     manager_ref.deserialize_message(&serialized).await
                 });
                 
