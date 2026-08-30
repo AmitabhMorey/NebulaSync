@@ -1,14 +1,9 @@
 {
-  "version": 2,
-  "buildCommand": "./build-wasm.sh",
   "outputDirectory": "web/dist",
-  "routes": [
+  "rewrites": [
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [
