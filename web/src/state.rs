@@ -50,11 +50,20 @@ pub struct FileTransferItem {
     pub peer_id: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum AuthState {
+    Unauthenticated,
+    Locked { username: String, pin_hash: String },
+    Authenticated,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct AppState {
+    pub auth_state: AuthState,
     pub my_username: String,
     pub my_peer_id: String,
     pub my_public_key_hex: String,
+    pub my_private_seed_hex: String,
     pub active_peer_id: Option<String>,
     pub peers: Vec<PeerItem>,
     pub messages: HashMap<String, Vec<ChatMessage>>,
@@ -102,9 +111,11 @@ impl Default for AppState {
         );
 
         Self {
+            auth_state: AuthState::Unauthenticated,
             my_username: "Local Agent".to_string(),
             my_peer_id: format!("node-{}", &uuid::Uuid::new_v4().to_string()[..8]),
             my_public_key_hex: String::new(),
+            my_private_seed_hex: String::new(),
             active_peer_id: Some(demo_peer.id.clone()),
             peers: vec![demo_peer],
             messages,

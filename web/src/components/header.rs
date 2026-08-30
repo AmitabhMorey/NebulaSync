@@ -6,6 +6,7 @@ pub struct HeaderProps {
     pub peer_id: String,
     pub on_open_connect: Callback<()>,
     pub on_open_keys: Callback<()>,
+    pub on_lock_session: Callback<()>,
 }
 
 #[function_component(Header)]
@@ -17,6 +18,11 @@ pub fn header(props: &HeaderProps) -> Html {
 
     let on_keys = {
         let cb = props.on_open_keys.clone();
+        Callback::from(move |_| cb.emit(()))
+    };
+
+    let on_lock = {
+        let cb = props.on_lock_session.clone();
         Callback::from(move |_| cb.emit(()))
     };
 
@@ -55,6 +61,14 @@ pub fn header(props: &HeaderProps) -> Html {
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
                     <span>{"Connect Peer"}</span>
+                </button>
+
+                <button id="btn-lock-session" class="btn-icon" onclick={on_lock} title="Lock Vault / Switch Identity">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
                 </button>
             </div>
         </header>

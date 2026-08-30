@@ -16,6 +16,7 @@ pub struct EncryptedPayload {
 #[allow(dead_code)]
 #[derive(Clone)]
 pub struct WasmCryptoEngine {
+    pub seed_bytes: [u8; 32],
     secret: StaticSecret,
     pub public_key: PublicKey,
     pub public_key_bytes: [u8; 32],
@@ -28,13 +29,17 @@ impl WasmCryptoEngine {
     pub fn new() -> Result<Self, String> {
         let mut seed = [0u8; 32];
         getrandom::getrandom(&mut seed).map_err(|e| format!("RNG failed: {}", e))?;
-        
+        Self::from_seed(seed)
+    }
+
+    pub fn from_seed(seed: [u8; 32]) -> Result<Self, String> {
         let secret = StaticSecret::from(seed);
         let public_key = PublicKey::from(&secret);
         let public_key_bytes = *public_key.as_bytes();
         let public_key_hex = hex_encode(&public_key_bytes);
 
         Ok(Self {
+            seed_bytes: seed,
             secret,
             public_key,
             public_key_bytes,
