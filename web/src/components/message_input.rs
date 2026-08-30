@@ -54,23 +54,24 @@ pub fn message_input(props: &MessageInputProps) -> Html {
     html! {
         <div class="chat-input-area">
             <div class="input-box-wrapper">
-                <button class="btn-icon" onclick={on_attach} title="Attach & Encrypt File" style="width: 32px; height: 32px;">
-                    {"📎"}
+                <button class="btn-icon" onclick={on_attach} title="Attach & Encrypt File" style="border: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                    </svg>
                 </button>
 
                 <input
                     id="chat-message-input"
                     class="chat-input"
                     type="text"
-                    placeholder="Type an end-to-end encrypted message... (Press Enter to send)"
+                    placeholder="Type an encrypted message... (Press Enter to send)"
                     value={(*input_value).clone()}
                     oninput={on_input}
                     onkeydown={on_keydown}
                 />
 
-                <button id="btn-send-message" class="btn-primary" onclick={on_send} style="padding: 8px 14px;">
+                <button id="btn-send-message" class="btn-primary" onclick={on_send}>
                     <span>{"Send"}</span>
-                    <span>{"➔"}</span>
                 </button>
             </div>
         </div>

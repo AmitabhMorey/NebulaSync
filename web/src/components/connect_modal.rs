@@ -60,22 +60,22 @@ pub fn connect_modal(props: &ConnectModalProps) -> Html {
         <div class="modal-overlay" onclick={on_close.clone()}>
             <div class="modal-content" onclick={Callback::from(|e: MouseEvent| e.stop_propagation())}>
                 <div class="modal-header">
-                    <h3 class="modal-title">{"🔗 Connect to a Peer"}</h3>
+                    <h3 class="modal-title">{"Connect Peer"}</h3>
                     <button class="btn-icon" onclick={on_close.clone()}>{"✕"}</button>
                 </div>
 
                 <div class="modal-body">
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">
-                        {"Exchange public keys with your peer to establish a direct, zero-knowledge WebRTC P2P channel."}
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                        {"Enter your peer's node name and 32-byte public key to establish a zero-knowledge encrypted session."}
                     </p>
 
                     <div class="form-group">
-                        <label class="form-label">{"Peer Display Name or Node ID"}</label>
+                        <label class="form-label">{"Peer Name or Node ID"}</label>
                         <input 
                             id="input-peer-name"
                             class="form-input" 
                             type="text" 
-                            placeholder="e.g. Alice or node-a1b2c3d4"
+                            placeholder="e.g. Alice"
                             value={(*peer_name_state).clone()}
                             oninput={on_name_input}
                         />
@@ -87,7 +87,7 @@ pub fn connect_modal(props: &ConnectModalProps) -> Html {
                             id="input-peer-key"
                             class="form-input" 
                             type="text" 
-                            placeholder="64-character hex public key"
+                            placeholder="64-character hexadecimal key"
                             value={(*peer_key_state).clone()}
                             oninput={on_key_input}
                         />
@@ -96,7 +96,7 @@ pub fn connect_modal(props: &ConnectModalProps) -> Html {
 
                 <div class="modal-footer">
                     <button class="btn-secondary" onclick={on_close}>{"Cancel"}</button>
-                    <button id="btn-submit-connect" class="btn-primary" onclick={on_connect}>{"Establish P2P Channel"}</button>
+                    <button id="btn-submit-connect" class="btn-primary" onclick={on_connect}>{"Establish Connection"}</button>
                 </div>
             </div>
         </div>

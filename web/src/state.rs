@@ -83,8 +83,8 @@ impl Default for AppState {
                 ChatMessage {
                     id: "msg-1".to_string(),
                     sender: demo_peer.id.clone(),
-                    content: "Welcome to NebulaSync WebAssembly! Your end-to-end encrypted session is active.".to_string(),
-                    timestamp: "Just now".to_string(),
+                    content: "Direct peer-to-peer session initialized. Key agreement completed via X25519 ECDH.".to_string(),
+                    timestamp: "12:00 PM".to_string(),
                     is_outgoing: false,
                     is_encrypted: true,
                     sequence_number: 1,
@@ -92,8 +92,8 @@ impl Default for AppState {
                 ChatMessage {
                     id: "msg-2".to_string(),
                     sender: demo_peer.id.clone(),
-                    content: "Messages sent here are encrypted via X25519 ECDH + AES-256-GCM directly in your browser's WebAssembly sandbox.".to_string(),
-                    timestamp: "Just now".to_string(),
+                    content: "All messages and file streams are authenticated and encrypted end-to-end with AES-256-GCM.".to_string(),
+                    timestamp: "12:00 PM".to_string(),
                     is_outgoing: false,
                     is_encrypted: true,
                     sequence_number: 2,
@@ -108,17 +108,7 @@ impl Default for AppState {
             active_peer_id: Some(demo_peer.id.clone()),
             peers: vec![demo_peer],
             messages,
-            transfers: vec![
-                FileTransferItem {
-                    id: "tx-1".to_string(),
-                    filename: "security_whitepaper.pdf".to_string(),
-                    size_formatted: "2.4 MB".to_string(),
-                    progress: 1.0,
-                    is_upload: false,
-                    status: TransferStatus::Completed,
-                    peer_id: "peer-nebula-echo".to_string(),
-                }
-            ],
+            transfers: Vec::new(),
             is_connect_modal_open: false,
             is_key_modal_open: false,
         }

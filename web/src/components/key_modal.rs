@@ -16,6 +16,8 @@ pub fn key_modal(props: &KeyModalProps) -> Html {
         return html! {};
     }
 
+    let copied_state = use_state(|| false);
+
     let on_close = {
         let cb = props.on_close.clone();
         Callback::from(move |_| cb.emit(()))
@@ -23,10 +25,12 @@ pub fn key_modal(props: &KeyModalProps) -> Html {
 
     let on_copy_key = {
         let key = props.my_public_key_hex.clone();
+        let copied = copied_state.clone();
         Callback::from(move |_| {
             if let Some(window) = web_sys::window() {
                 let clipboard = window.navigator().clipboard();
                 let _ = clipboard.write_text(&key);
+                copied.set(true);
             }
         })
     };
@@ -35,26 +39,28 @@ pub fn key_modal(props: &KeyModalProps) -> Html {
         <div class="modal-overlay" onclick={on_close.clone()}>
             <div class="modal-content" onclick={Callback::from(|e: MouseEvent| e.stop_propagation())}>
                 <div class="modal-header">
-                    <h3 class="modal-title">{"🔐 Cryptographic Identity & Verification"}</h3>
+                    <h3 class="modal-title">{"Security & Key Agreement"}</h3>
                     <button class="btn-icon" onclick={on_close.clone()}>{"✕"}</button>
                 </div>
 
                 <div class="modal-body">
                     <div class="form-group">
                         <label class="form-label">{"Your Node Identity"}</label>
-                        <div class="key-fingerprint-box" style="color: var(--primary-light);">
+                        <div class="key-fingerprint-box" style="color: var(--text-primary);">
                             {format!("Node ID: {}", &props.my_peer_id)}
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">{"Your X25519 Public Key (32-byte ECDH)"}</label>
+                        <label class="form-label">{"Your X25519 Public Key (32 bytes)"}</label>
                         <div class="key-fingerprint-box">
                             {&props.my_public_key_hex}
                         </div>
-                        <button class="btn-secondary" onclick={on_copy_key} style="margin-top: 6px; padding: 6px 12px; font-size: 0.8rem;">
-                            {"📋 Copy My Public Key"}
-                        </button>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 4px;">
+                            <button class="btn-secondary" onclick={on_copy_key} style="padding: 4px 10px; font-size: 0.76rem;">
+                                {if *copied_state { "Copied to clipboard ✓" } else { "Copy Public Key" }}
+                            </button>
+                        </div>
                     </div>
 
                     {
@@ -62,7 +68,7 @@ pub fn key_modal(props: &KeyModalProps) -> Html {
                             html! {
                                 <>
                                     <div class="form-group">
-                                        <label class="form-label">{format!("Active Peer Public Key ({})", &peer.display_name)}</label>
+                                        <label class="form-label">{format!("Peer Public Key ({})", &peer.display_name)}</label>
                                         <div class="key-fingerprint-box">
                                             {&peer.public_key_hex}
                                         </div>
@@ -71,13 +77,13 @@ pub fn key_modal(props: &KeyModalProps) -> Html {
                                     {
                                         if let Some(ref sas) = peer.sas_code {
                                             html! {
-                                                <div class="form-group" style="background: rgba(16, 185, 129, 0.1); border: 1px dashed var(--accent-emerald); border-radius: var(--radius-md); padding: 14px;">
+                                                <div class="form-group" style="background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: var(--radius-sm); padding: 12px;">
                                                     <label class="form-label" style="color: var(--accent-emerald);">{"Safety Number (SAS 6-Digit Verification)"}</label>
-                                                    <div style="font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; color: #ffffff; letter-spacing: 4px; text-align: center; margin: 8px 0;">
+                                                    <div style="font-family: var(--font-mono); font-size: 1.4rem; font-weight: 600; color: #ffffff; letter-spacing: 3px; text-align: center; margin: 6px 0;">
                                                         {sas}
                                                     </div>
-                                                    <p style="font-size: 0.75rem; color: var(--text-secondary); text-align: center;">
-                                                        {"Compare this number with your peer to guarantee no Man-in-the-Middle (MITM) attack exists."}
+                                                    <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center;">
+                                                        {"Compare this number with your peer to verify encryption integrity."}
                                                     </p>
                                                 </div>
                                             }

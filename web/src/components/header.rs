@@ -31,7 +31,7 @@ pub fn header(props: &HeaderProps) -> Html {
                 <div>
                     <h1 class="brand-title">{"NebulaSync"}</h1>
                 </div>
-                <span class="brand-badge">{"WASM E2EE"}</span>
+                <span class="brand-badge">{"E2EE"}</span>
             </div>
 
             <div class="header-actions">
@@ -41,12 +41,20 @@ pub fn header(props: &HeaderProps) -> Html {
                     <span class="profile-key-tag">{format!("({})", &props.peer_id)}</span>
                 </div>
 
-                <button id="btn-security-keys" class="btn-secondary" onclick={on_keys} title="View Cryptographic Keys & Verification">
-                    <span>{"🔐 Keys & SAS"}</span>
+                <button id="btn-security-keys" class="btn-secondary" onclick={on_keys} title="View Cryptographic Keys">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>{"Keys & SAS"}</span>
                 </button>
 
                 <button id="btn-connect-peer" class="btn-primary" onclick={on_connect}>
-                    <span>{"+ Connect Peer"}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>{"Connect Peer"}</span>
                 </button>
             </div>
         </header>
