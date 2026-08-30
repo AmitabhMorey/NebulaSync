@@ -1,10 +1,5 @@
-# Exclude backend native Rust files from Vercel Lambda detection
-src/
-tests/
 target/
 **/target/
-Cargo.toml
-Cargo.lock
 .git
 .kiro
 .gemini
